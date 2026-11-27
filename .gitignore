@@ -9,3 +9,4 @@ worktrunk/approvals.toml
 worktrunk/approvals.toml.lock
 agents/skills/synced/
 agents/skills/hunk-review
+agents/skills/agent-browser
