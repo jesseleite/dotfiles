@@ -14,6 +14,10 @@ return {
     id = 'com.flexibits.fantastical2.mac',
     summon = 'c',
   },
+  Amp = {
+    id = 'com.ampcode.amp.macos',
+    summon = 'a',
+  },
   Linear = {
     id = 'com.linear',
     summon = 'l',
