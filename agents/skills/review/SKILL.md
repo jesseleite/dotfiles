@@ -1,15 +1,14 @@
 ---
 name: review
-description: "Review changes since a fixed point (commit, branch, tag, or merge-base) across Standards, Spec, Correctness, Regression, and Security. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review changes across Standards, Spec, Correctness, Regression, and Security. Defaults to uncommitted changes against HEAD. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-## Pin the fixed point
+## Choose the review scope and baseline
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+- **Default:** If no other scope or baseline is clear, review current uncommitted changes against `HEAD` in each repo in scope. Use `git diff HEAD` for staged and unstaged changes. Proceed without asking for confirmation.
+- **Explicit range or target:** Honor the requested scope. For a review since a ref, use `git diff --merge-base <ref>`. If the user asks for a PR, use its base and head rather than unrelated local changes. Ask only if the requested comparison can't be determined.
 
-The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
-
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the change set is non-empty, counting untracked files. A bad ref or empty change set should fail here, not inside the sub-agents.
+Include non-ignored untracked files (`git ls-files --others --exclude-standard`) when reviewing the worktree. For committed changes, list the commits in the review range (e.g. `git log <ref>..HEAD --oneline`). State the scope and baseline used. Resolve the refs and confirm there are changes before launching reviewers. If the default scope is empty, say there are no uncommitted changes to review; don't silently switch to committed changes.
 
 ## Standards
 
@@ -82,11 +81,17 @@ Does the diff introduce a vulnerability or grant access users shouldn't have? Re
 
 ## Run and report
 
-Run each applicable axis as a **parallel sub-agent** with fresh context. Give each the diff command, untracked-file command, commit list, and its review brief. If sub-agents aren't available, do separate passes yourself. Skip only the Spec pass when no spec is available.
+Run each applicable axis as a **parallel sub-agent** with fresh context. Give each the chosen scope, baseline, commands to inspect the changes, and its review brief. If sub-agents aren't available, do separate passes yourself. Skip only the Spec pass when no spec is available.
 
-Present the reports under `## Standards`, `## Spec`, `## Correctness`, `## Regression`, and `## Security`. Cite file and line for each finding and explain the impact. Say when an axis was skipped or had no findings. Do **not** merge or rerank findings across axes. Keep spec mismatches under Spec, bugs in changed behavior under Correctness, breakage of existing behavior under Regression, and security issues under Security; cross-reference rather than duplicate.
+### Report findings
 
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+Respect the engineer’s time: report only issues worth fixing, and make each finding easy to act on. Omit nits, personal preferences, and optional refactors without a concrete payoff. Sort findings by severity (High, Medium, Low) **within** each axis; a low-severity issue should still be worth fixing.
+
+Keep the five headings: `## Standards`, `## Spec`, `## Correctness`, `## Regression`, and `## Security`. Put each finding under its best-fit heading once. Use one bullet per finding, usually one or two sentences:
+
+- **[Severity] What’s wrong** — `path:line`. State the concrete impact and the smallest useful fix.
+
+Cite the relevant rule or requirement where applicable; quote only what’s needed. Use “No actionable findings” or “Skipped — no spec available” for empty sections. Mention verification gaps only if they materially affect confidence. Skip the review narration, repeated counts, and recap—the findings are the summary.
 
 ## Why separate the axes?
 
