@@ -1,0 +1,12 @@
+#!/bin/sh
+
+style=${GLOW_STYLE:-"$HOME/.config/glow/terminal.json"}
+
+# Glow 3.1 recognizes Ghostty's OSC 8 support, but not Rex's.
+# Set this only for Glow so link destinations aren't printed after the label.
+if [ "${TERM_PROGRAM:-}" = rex ]; then
+  export TERM_PROGRAM=ghostty
+fi
+
+# Glow uses its no-TTY style on pipes unless --style was passed explicitly.
+exec "${HOMEBREW_PREFIX:-/opt/homebrew}/bin/glow" --style "$style" "$@"

@@ -1,0 +1,22 @@
+{
+  "document": { "margin": 0 },
+  "heading": { "color": "5", "bold": true, "block_suffix": "\n" },
+  "h1": { "prefix": "# " },
+  "h2": { "prefix": "## " },
+  "h3": { "prefix": "### " },
+  "h4": { "prefix": "#### " },
+  "h5": { "prefix": "##### " },
+  "h6": { "prefix": "###### " },
+  "block_quote": { "indent": 1, "indent_token": "│ " },
+  "list": { "level_indent": 2 },
+  "item": { "block_prefix": "• " },
+  "enumeration": { "block_prefix": ". " },
+  "hr": { "format": "────────" },
+  "emph": { "italic": true },
+  "strong": { "bold": true },
+  "strikethrough": { "crossed_out": true },
+  "link": { "color": "4", "underline": true },
+  "link_text": { "color": "4", "underline": true },
+  "code": { "color": "3" },
+  "code_block": { "color": "3", "margin": 2 }
+}

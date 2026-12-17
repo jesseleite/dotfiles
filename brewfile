@@ -15,6 +15,7 @@ brew 'ffmpeg' # For `youtube-dl`
 brew 'fzf', args: ['HEAD']
 brew 'gh'
 brew 'git'
+brew 'glow'
 brew 'go'
 brew 'herdr'
 brew 'honeybadger-io/tap/honeybadger'
